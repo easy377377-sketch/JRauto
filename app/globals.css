@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #050505;
+  --color-red: #e50914;
+  --color-metal: #a7a7a7;
+  --color-panel: #0f0f10;
+  --color-line: #242427;
+  --font-sans: "Barlow", system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--color-ink); color: #fff; font-family: var(--font-sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+::selection { background: var(--color-red); }
+:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+@utility display {
+  @apply font-display font-extrabold italic uppercase leading-[0.92] tracking-tight;
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .h2 { @apply display text-4xl sm:text-5xl; }
+  .lead { @apply text-metal text-lg leading-relaxed; }
+  /* paralelogramo retirado da faixa "AO DOMICÍLIO" do logótipo */
+  .btn { @apply relative isolate inline-flex min-h-12 items-center justify-center gap-2 px-7 py-3 text-center font-display text-lg font-bold italic uppercase tracking-wide cursor-pointer; }
+  .btn::before { content: ""; position: absolute; inset: 0; z-index: -1; transform: skewX(-12deg); transition: background .2s, box-shadow .2s, border-color .2s; }
+  .btn-red::before { background: var(--color-red); }
+  .btn-red:hover::before { background: #ff1a25; box-shadow: 0 0 28px rgb(229 9 20 / .5); }
+  .btn-line::before { border: 1px solid #5a5a5e; }
+  .btn-line:hover::before { border-color: var(--color-red); background: rgb(229 9 20 / .1); }
+  .btn:disabled { opacity: .55; cursor: wait; }
+  .card { @apply border border-line bg-panel p-6; }
+  .field { @apply block w-full min-h-12 rounded-none border border-line bg-[#0a0a0b] px-3.5 py-3 text-base text-white placeholder:text-neutral-600 focus:border-red focus:outline-none; color-scheme: dark; }
+  .label { @apply mb-1.5 block text-sm font-medium text-neutral-200; }
+  .legend { @apply display mb-4 text-2xl; }
+  .prose-legal h2 { @apply display mt-10 mb-3 text-2xl; }
+  .prose-legal p, .prose-legal li { @apply text-neutral-300 leading-relaxed mb-3; }
+  .prose-legal ul { @apply list-disc pl-5; }
+  .prose-legal a { @apply underline text-white; }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes glow { 0%,100% { opacity: .55; } 50% { opacity: .9; } }
+.rise { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+.glow { animation: glow 6s ease-in-out infinite; }
+/* revelar ao deslizar, só onde o browser suporta; sem isso o conteúdo fica sempre visível */
+@supports (animation-timeline: view()) {
+  .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 40%; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
